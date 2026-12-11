@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Invoice Processing | Setup Guide</title>
+<style>
+:root{--ink:#14232b;--muted:#5c6b73;--paper:#f5f7f4;--card:#fff;--line:#dce5df;--green:#087f5b;--green2:#d9f5e8;--blue:#2360a5;--blue2:#eaf2ff;--amber:#9a5b00;--amber2:#fff2d5;--red:#a83232;--shadow:0 14px 35px rgba(15,45,35,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#126c56;text-underline-offset:3px}a:hover{color:#074d3d}.hero{background:linear-gradient(118deg,#0c4435,#126e56 64%,#39896c);color:#fff;padding:46px max(24px,calc((100vw - 1220px)/2)) 38px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:800;color:#bdebd6}.hero h1{font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;margin:12px 0}.hero p{max-width:850px;color:#e3f4eb;margin:0;font-size:1.06rem}.hero .badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.badge{border:1px solid #ffffff55;background:#ffffff15;border-radius:999px;padding:5px 11px;font-size:.82rem}.layout{max-width:1260px;margin:26px auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;padding:0 18px}.toc{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}.toc strong{display:block;margin:0 0 10px}.toc a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.91rem}.toc a:hover{background:#eef7f1;color:var(--green)}.progress-wrap{height:7px;background:#e8eee9;border-radius:8px;margin:14px 2px 7px;overflow:hidden}.progress{height:100%;width:0;background:var(--green);transition:width .2s}.small{font-size:.82rem;color:var(--muted)}main{min-width:0}.section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:25px 28px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:18px}.section h2{font-size:1.42rem;margin:0 0 10px;display:flex;align-items:center;gap:10px}.section h3{font-size:1.05rem;margin:22px 0 8px}.section p:first-of-type{margin-top:6px}.step{display:grid;grid-template-columns:32px 1fr;gap:13px;margin:16px 0}.num{width:30px;height:30px;border-radius:50%;background:var(--green2);color:var(--green);font-weight:800;display:grid;place-items:center}.callout{padding:13px 15px;border-radius:11px;margin:14px 0;border-left:4px solid var(--blue);background:var(--blue2)}.callout.warn{border-color:#d89419;background:var(--amber2)}.callout.danger{border-color:#d24d4d;background:#fff0f0}.callout.good{border-color:var(--green);background:#edfaf3}.codebox{position:relative;background:#101b20;border-radius:11px;margin:12px 0 16px;padding:15px 48px 15px 16px;color:#e8f4ef;overflow:auto}.codebox pre{margin:0;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.copy{position:absolute;right:9px;top:9px;border:1px solid #557068;background:#233831;color:#fff;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:.78rem}.copy:hover{background:#315246}.pill{display:inline-block;background:#eef2ef;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font: .88em ui-monospace,monospace}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f6f2}ol,ul{padding-left:22px}li{margin:5px 0}.checklist{list-style:none;padding:0}.checklist li{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.checklist input{margin-top:6px;accent-color:var(--green)}.checklist label{cursor:pointer}.tag{font-size:.74rem;font-weight:700;color:#315f49;background:#e7f5eb;padding:3px 8px;border-radius:999px}.foot{max-width:1220px;margin:0 auto 30px;padding:0 20px;color:var(--muted);font-size:.85rem}.links{display:flex;flex-wrap:wrap;gap:10px}.links a{padding:8px 11px;background:#eef7f1;border-radius:8px;text-decoration:none;font-size:.9rem}.links a:hover{background:#ddf0e4}.mobile-toc{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.toc{position:static}.toc nav{columns:2}.hero{padding:32px 22px}.section{padding:20px}.mobile-toc{display:block}}
+@media print{body{background:#fff}.hero{background:#fff;color:#111;padding:15px 0}.hero p,.eyebrow{color:#333}.layout{display:block;max-width:none;margin:0;padding:0}.toc,.copy,.progress-wrap{display:none}.section{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.codebox{color:#111;background:#f2f2f2;border:1px solid #bbb}.codebox pre{color:#111}a{color:#111;text-decoration:underline}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Project onboarding · Windows + Gemini + Streamlit Cloud</div>
+  <h1>AI Invoice Processing<br>Complete Setup Guide</h1>
+  <p>A practical, copy-ready walkthrough for the Streamlit invoice app: Gemini key, local setup, approvals, reports, GitHub, and Streamlit Community Cloud deployment.</p>
+  <div class="badges"><span class="badge">Project: AI_Invoice_Processing</span><span class="badge">Branch: main</span><span class="badge">Gemini model default: gemini-4-hydrogen</span><span class="badge">Use synthetic invoices only</span></div>
+</header>
+<div class="layout">
+<aside class="toc">
+  <strong>On this page</strong>
+  <nav>
+    <a href="#overview">1. What is included</a>
+    <a href="#accounts">2. Accounts and keys</a>
+    <a href="#local">3. Run Streamlit locally</a>
+    <a href="#use-app">4. Use the app</a>
+    <a href="#github">5. GitHub updates</a>
+    <a href="#streamlit-cloud">6. Streamlit Cloud deployment</a>
+    <a href="#verify">7. End-to-end checklist</a>
+    <a href="#troubleshoot">8. Troubleshooting</a>
+    <a href="#security">9. Privacy and limits</a>
+  </nav>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="small"><span id="done">0</span> setup checks complete</div>
+  <p class="small">Tip: use Print / Save as PDF for a handout.</p>
+</aside>
+<main>
+<section class="section" id="overview">
+  <h2>1. What is included</h2>
+  <p>This is a setup guide for the code already in your GitHub repository and local project folder.</p>
+  <div class="tablewrap"><table><thead><tr><th>Area</th><th>What the app does</th></tr></thead><tbody>
+    <tr><td>Document AI</td><td>Previews PDFs with a document viewer and images inline. `pdfplumber` extracts text/tables locally, `pypdf` provides PDF checks/fallback, then text goes to Gemini; scanned PDFs/images use Gemini OCR-style processing.</td></tr>
+    <tr><td>Finance operations</td><td>Validation, duplicate detection, GSTIN format warning, approval queue, manual paid/unpaid status, overdue dashboard.</td></tr>
+    <tr><td>Reports</td><td>Download invoice and summary sheets as Excel or CSV.</td></tr>
+    <tr><td>Storage</td><td>SQLite at <code>SQLITE_PATH</code>; Community Cloud storage is temporary.</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><b>This is a workshop/demo app.</b> Use synthetic invoices. It has one shared app password, not verified per-user roles. GSTIN checking is format-only. Approval decisions are manual; the app never initiates payments.</div>
+  <p><b>Current project folder:</b> <code>your local AI_Invoice_Processing folder</code><br><b>GitHub:</b> <a href="https://github.com/YOUR-GITHUB-USERNAME/AI_Invoice_Processing" target="_blank" rel="noreferrer">YOUR-GITHUB-USERNAME/AI_Invoice_Processing</a> (branch <code>main</code>).</p>
+  <ul class="checklist"><li><input type="checkbox" id="c1"><label for="c1">I have the project folder or downloaded the refreshed project ZIP.</label></li><li><input type="checkbox" id="c2"><label for="c2">I understand only synthetic/demo data should be used.</label></li></ul>
+</section>
+
+<section class="section" id="accounts">
+  <h2>2. Accounts and API keys</h2>
+  <div class="step"><div class="num">1</div><div><b>Gemini API key</b><p>Open Google AI Studio, sign in, choose <b>API keys</b>, then create/copy a key for a Google Cloud project. Keep the key private; do not put it in GitHub, HTML, screenshots, or chat messages.</p><div class="links"><a href="https://ai.google.dev/gemini-api/docs/get-started" target="_blank" rel="noreferrer">Gemini API: getting started and API key</a><a href="https://ai.google.dev/gemini-api/docs/document-processing" target="_blank" rel="noreferrer">Gemini PDF/document processing</a><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Gemini pricing and usage</a></div></div></div>
+  <div class="step"><div class="num">2</div><div><b>Streamlit Community Cloud</b><p>Use your GitHub account to deploy the repository. Community Cloud reads the app from GitHub and provides a Secrets editor.</p><div class="links"><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" target="_blank" rel="noreferrer">Deploy an app</a><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management" target="_blank" rel="noreferrer">Secrets management</a></div></div></div>
+</section>
+
+<section class="section" id="local">
+  <h2>3. Run the Streamlit app locally</h2>
+  <h3>3A. Gemini API key</h3>
+  <p>In Google AI Studio, sign in and create/copy an API key. Put it only in the project's root <code>.env</code>. Never paste the key into this HTML file, GitHub, screenshots, or chat. Gemini receives invoice text or, for scanned PDFs/images, the original document bytes; use synthetic data.</p>
+  <div class="links"><a href="https://ai.google.dev/gemini-api/docs/get-started" target="_blank" rel="noreferrer">Gemini API key setup</a><a href="https://ai.google.dev/gemini-api/docs/document-processing" target="_blank" rel="noreferrer">Gemini PDF/document processing</a><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noreferrer">Usage and pricing</a></div>
+  <h3>3B. Python environment and .env</h3>
+  <p>Use Python 3.11 or newer. Because your <code>.env</code> already exists, do not copy over it. If setting up on another computer, the conditional below copies the template only when no <code>.env</code> exists.</p>
+  <div class="codebox"><button class="copy" type="button" onclick="copyCode(this)">Copy</button><pre>cd "C:\path\to\AI_Invoice_Processing"
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env</pre></div>
+  <p>Required local settings:</p>
+  <div class="tablewrap"><table><thead><tr><th>Variable</th><th>Purpose</th><th>Where to get it</th></tr></thead><tbody>
+    <tr><td><code>GEMINI_API_KEY</code></td><td>Gemini API authentication</td><td>Google AI Studio API keys</td></tr>
+    <tr><td><code>GEMINI_MODEL</code></td><td>Model override; current project default is <code>gemini-4-hydrogen</code></td><td>Keep default unless availability/quality calls for a supported alternative</td></tr>
+    <tr><td><code>APP_PASSWORD</code></td><td>Shared password for this demo UI</td><td>Create a long, unique value yourself</td></tr>
+  </tbody></table></div>
+  <h3>3C. Start Streamlit</h3>
+  <div class="codebox"><button class="copy" type="button" onclick="copyCode(this)">Copy</button><pre>python -m streamlit run app.py</pre></div>
+  <p>Open the local address Streamlit prints, usually <code>http://localhost:8501</code>, and sign in with <code>APP_PASSWORD</code>. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>. Local SQLite is created at <code>data/invoices.db</code>.</p>
+</section>
+<section class="section" id="use-app">
+  <h2>4. Use the app</h2>
+  <ol>
+    <li><b>Upload invoice:</b> choose PDF, PNG, or JPEG. Confirm the synthetic-data/Gemini consent box, run extraction, review/correct fields, then save.</li>
+    <li><b>Approvals:</b> add reviewer name and approve/reject. Rejections require a note. INR approval lanes are suggestions only.</li>
+    <li><b>Invoices:</b> inspect the record and manually mark paid/unpaid. The app does not execute payments.</li>
+    <li><b>Reports & exports:</b> download Excel with Invoices/Summary tabs, or CSV.</li>
+    <li><b>Dashboard:</b> track totals, approvals, unpaid balances, overdue invoices, and due dates.</li>
+    <li><b>Audit trail:</b> inspect recorded changes. Typed reviewer names are labels, not authenticated identities.</li>
+    <li><b>Ask assistant:</b> ask about one invoice or the latest 50; Gemini receives the selected structured records and your question.</li>
+  </ol>
+  <div class="callout warn">Do not upload real invoices or personal/financial information for the workshop. The app's shared password is not full identity management.</div>
+</section>
+<section class="section" id="github">
+  <h2>5. GitHub updates</h2>
+  <p>Use the repository created under your personal account. This starter copy may have an instructor remote; follow <code>GIT_SETUP_GUIDE.html</code> to point <code>origin</code> to your own repository before pushing.</p>
+  <div class="codebox"><button class="copy" type="button" onclick="copyCode(this)">Copy</button><pre>git status
+git add .
+git commit -m "Describe your change"
+git push origin main</pre></div>
+  <p><code>.gitignore</code> excludes <code>.env</code>, local databases, <code>.venv</code>, and the generated ZIP. Keep secrets out of commits. The <code>.env.example</code> file contains placeholders only.</p>
+</section>
+
+<section class="section" id="streamlit-cloud">
+  <h2>6. Deploy on Streamlit Community Cloud</h2>
+  <div class="step"><div class="num">1</div><div><b>Push the updated project to GitHub</b><p>Community Cloud deploys from GitHub. Use repository <code>YOUR-GITHUB-USERNAME/AI_Invoice_Processing</code>, branch <code>main</code>, and ensure this updated Downloads copy is pushed first.</p></div></div>
+  <div class="step"><div class="num">2</div><div><b>Create the app</b><p>Sign in to Streamlit Community Cloud with GitHub, authorize repository access, choose <b>Create app</b>, then select the repository, branch <code>main</code>, and main file path <code>app.py</code>. Use Streamlit Community Cloud's current Python default or another compatible version shown.</p><p>Dependencies install from <code>requirements.txt</code>; Streamlit Community Cloud launches the app for you.</p></div></div>
+  <div class="step"><div class="num">3</div><div><b>Add Streamlit Secrets</b><p>In the app's Secrets panel, paste TOML like this and replace placeholders. This version uses SQLite only.</p><div class="codebox"><button class="copy" type="button" onclick="copyCode(this)">Copy</button><pre>GEMINI_API_KEY = "paste-your-Gemini-key"
+GEMINI_MODEL = "gemini-4-hydrogen"
+SQLITE_PATH = "/tmp/invoices.db"
+APP_PASSWORD = "choose-a-strong-shared-demo-password"
+APP_TIMEZONE = "Asia/Kolkata"
+APPROVAL_MANAGER_LIMIT_INR = "10000"
+APPROVAL_FINANCE_LIMIT_INR = "50000"</pre></div></div></div>
+  <div class="step"><div class="num">4</div><div><b>Deploy and test</b><p>Click Deploy, wait for dependencies to install, open the generated URL, and sign in using <code>APP_PASSWORD</code>. Use only synthetic documents.</p></div></div>
+  <div class="callout warn"><b>SQLite persistence warning:</b> the app writes to <code>SQLITE_PATH</code> (default <code>/tmp/invoices.db</code> in Community Cloud). Streamlit Community Cloud does not guarantee persistence for files written by an app; the database may reset after restart/rebuild. This SQLite-only version is for temporary workshop data, not records you need to retain.</div>
+  <p class="small">The app uses environment variables locally and Streamlit Secrets on Community Cloud.</p>
+</section>
+<section class="section" id="verify">
+  <h2>7. End-to-end checklist</h2>
+  <ul class="checklist">
+    <li><input type="checkbox" id="v1"><label for="v1">Streamlit opens locally and accepts the configured <code>APP_PASSWORD</code>.</label></li>
+    <li><input type="checkbox" id="v2"><label for="v2">Gemini key is only in local <code>.env</code> or Community Cloud Secrets.</label></li>
+    <li><input type="checkbox" id="v3"><label for="v3">A synthetic text PDF extracts, shows for review, and saves.</label></li>
+    <li><input type="checkbox" id="v4"><label for="v4">A synthetic scanned PDF or image can use Gemini OCR; the method appears in the invoice record.</label></li>
+    <li><input type="checkbox" id="v5"><label for="v5">Approval, payment status, audit trail, and Excel export work.</label></li>
+    <li><input type="checkbox" id="v6"><label for="v6">The Streamlit Cloud app deploys and signs in. Remember that SQLite records are temporary.</label></li>
+  </ul>
+  <p>Mocked tests (no live Gemini credentials needed):</p>
+  <div class="codebox"><button class="copy" type="button" onclick="copyCode(this)">Copy</button><pre>python -m unittest discover -s tests -v
+python -m compileall -q app.py db.py services.py tests</pre></div>
+</section>
+<section class="section" id="troubleshoot">
+  <h2>8. Troubleshooting</h2>
+  <h3>Streamlit says incorrect password</h3><p>Use the <code>APP_PASSWORD</code> from local <code>.env</code> or the Community Cloud Secrets panel. It is case-sensitive and is not your GitHub password. Restart locally or reboot the cloud app after changing it.</p>
+  <h3>SQLAlchemy says "table invoices already exists"</h3><p>Update to the latest commit and reboot the app. Database startup is now serialized across Streamlit sessions and retries the SQLite create-table race. The Community Cloud default database path is <code>/tmp/invoices.db</code>.</p>
+  <h3>Gemini returns 503 / service unavailable</h3><p>This is provider-side model capacity, not a password error. Wait briefly, then retry once. If it persists, set <code>GEMINI_MODEL</code> to another model available to your API project, restart/redeploy, and review current model availability/usage. The project default is <code>gemini-4-hydrogen</code>; a model change cannot guarantee availability during an outage.</p>
+  <h3>Invoice rows disappear on Streamlit Cloud</h3><p>This SQLite-only demo stores rows at <code>SQLITE_PATH</code>; Community Cloud file storage is not guaranteed to persist. Treat rows as disposable synthetic workshop data.</p>
+  <h3>Scanned PDF or image upload fails</h3><p>Keep uploads under 10 MB and PDFs under 30 pages. Confirm the Gemini key/model are configured and use a model that supports the document/image input path. Scanned/image files are sent to Gemini; continue using synthetic documents.</p>
+</section>
+<section class="section" id="security">
+  <h2>9. Privacy, credentials, and project limits</h2>
+  <ul>
+    <li><b>Use synthetic invoices only.</b> Gemini receives invoice text, or the full scanned PDF/image when OCR is needed.</li>
+    <li>Original PDF/image bytes and raw extracted text are not written to the app database. Structured invoice fields, validation notes, and audit history are stored.</li>
+    <li><code>.env</code> and local SQLite files are ignored by Git. Keep the Gemini key private.</li>
+    <li>The webhook URL/token and notification integrations should use HTTPS outside local development. Webhook events can be retried; downstream actions should use <code>event_id</code> for idempotency.</li>
+    <li>Approver names are typed labels, not verified users. No multi-user role access, natural-language SQL, LangGraph agent, vector database, or automatic payments are enabled.</li>
+    <li>GSTIN validation is a basic format check only. Approval thresholds are teaching examples, not legal/accounting policy.</li>
+  </ul>
+  <p class="small">Official references: <a href="https://ai.google.dev/gemini-api/docs/get-started" target="_blank" rel="noreferrer">Gemini API setup</a> | <a href="https://ai.google.dev/gemini-api/docs/document-processing" target="_blank" rel="noreferrer">Gemini document input</a> | <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" target="_blank" rel="noreferrer">Streamlit Community Cloud deployment</a> | <a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management" target="_blank" rel="noreferrer">Streamlit Secrets</a>.</p>
+</section>
+</main>
+</div>
+<footer class="foot">AI Invoice Processing setup guide · Self-contained HTML · Keep this guide free of API keys and tokens.</footer>
+<script>
+(function(){
+  const boxes=[...document.querySelectorAll('.checklist input[type=checkbox]')];
+  const key='invoiceSetupChecksV1';
+  try{const saved=JSON.parse(localStorage.getItem(key)||'{}');boxes.forEach(b=>{b.checked=!!saved[b.id]})}catch(e){}
+  function update(){const n=boxes.filter(b=>b.checked).length;document.getElementById('done').textContent=n;document.getElementById('progress').style.width=(boxes.length?100*n/boxes.length:0)+'%';const state={};boxes.forEach(b=>state[b.id]=b.checked);try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+  boxes.forEach(b=>b.addEventListener('change',update));update();
+})();
+function copyCode(button){
+  const text=button.parentElement.querySelector('pre').innerText;
+  const done=()=>{const old=button.textContent;button.textContent='Copied';setTimeout(()=>button.textContent=old,1200)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done))}else{fallbackCopy(text,done)}
+}
+function fallbackCopy(text,done){const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');done()}catch(e){}area.remove()}
+</script>
+</body>
+</html>
